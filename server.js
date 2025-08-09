@@ -22,6 +22,23 @@ const store = {
 app.get('/', (req, res) => {
   res.json({ ok: true, name: "contentos-backend-starter", time: new Date().toISOString() });
 });
+// ----- DEMO (GET) para pruebas sin Hoppscotch -----
+// Guardar ADN rápido: /demo/set_dna?client_id=carla_test&marca=Carla&tono=cercano
+app.get('/demo/set_dna', (req, res) => {
+  const client_id = req.query.client_id || 'carla_test';
+  const marca = req.query.marca || 'Carla';
+  const tono = req.query.tono || 'cercano';
+  store.brandDNA[client_id] = { marca, tono };
+  res.json({ ok: true, client_id, dna_json: store.brandDNA[client_id] });
+});
+
+// Ver ADN rápido: /demo/get_dna?client_id=carla_test
+app.get('/demo/get_dna', (req, res) => {
+  const client_id = req.query.client_id || 'carla_test';
+  res.json({ ok: true, client_id, dna_json: store.brandDNA[client_id] || null });
+});
+// ----- FIN DEMO -----
+
 
 // ---- Tools (endpoints) ----
 // 1) read_sheet_range - placeholder (wire to Google Sheets later)
